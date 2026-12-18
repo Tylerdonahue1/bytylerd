@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 Day Flare · Tyler</title>
+  <meta name="description" content="Tyler has 30 days to land three clean flares in a row. Follow the attempts, see what unlocks, and pitch an optimistic future.">
+  <meta name="theme-color" content="#f6f1e6">
+  <style>
+    :root {
+      --paper: #f6f1e6;
+      --ink: #211e19;
+      --muted: #62574b;
+      --line: #c9bca8;
+      --orange: #ff713e;
+      --display: "Arial Black", "Helvetica Neue", system-ui, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color: var(--ink); background: var(--paper); }
+    body { margin: 0; font: 17px/1.55 system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    img { display: block; width: 100%; height: auto; }
+    .wrap { width: min(1110px, calc(100% - 48px)); margin-inline: auto; }
+    .masthead {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding-block: 1.2rem; border-bottom: 1px solid var(--line);
+      font: 700 .81rem/1.3 var(--mono);
+    }
+    .wordmark { text-decoration: none; }
+    .hero {
+      display: grid; grid-template-columns: 1.17fr 1fr; gap: clamp(2rem, 6vw, 5.5rem);
+      align-items: center; padding-block: clamp(2.6rem, 6vw, 5rem);
+    }
+    h1, h2 { font-family: var(--display); font-weight: 900; }
+    h1 {
+      margin: .45rem 0 1.35rem; font-size: clamp(4.3rem, 10vw, 9.1rem);
+      line-height: .79; letter-spacing: -.07em; text-transform: uppercase;
+    }
+    h1 span { display: block; }
+    h1 span + span { color: #b93413; margin-top: .14em; }
+    .kicker { font: 750 .78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+    .hook { font-size: clamp(1.1rem, 2vw, 1.32rem); max-width: 28ch; margin-bottom: 1rem; }
+    .goal { font-weight: 750; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: .9rem;
+      width: fit-content; min-height: 48px; padding: .65rem 1.05rem; margin-top: 1.55rem;
+      background: var(--orange); color: var(--ink); border: 1px solid var(--ink);
+      text-decoration: none; font-size: .97rem; font-weight: 750;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .button:hover { background: #ffa47e; }
+    .hero-photo { background: var(--ink); color: var(--paper); padding: 7px; }
+    .hero-photo img { aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 74%; }
+    figcaption { padding: .7rem .55rem .4rem; font: 650 .74rem/1.35 var(--mono); }
+    .section { border-top: 1px solid var(--line); padding-block: clamp(2.3rem, 5.5vw, 4.5rem); }
+    h2 { font-size: clamp(2.15rem, 5vw, 3.55rem); letter-spacing: -.062em; line-height: .98; margin-bottom: .9rem; }
+    .rules-and-why { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 8vw, 6rem); }
+    .rules { margin: 0; padding: 0; list-style: none; counter-reset: rule; }
+    .rules li {
+      counter-increment: rule; display: grid; grid-template-columns: 2em 1fr; gap: .5rem;
+      padding: .72rem 0; border-bottom: 1px solid var(--line);
+    }
+    .rules li::before { content: counter(rule, decimal-leading-zero); color: #a72f13; font: 750 .83rem/1.8 var(--mono); }
+    .why p + p { margin-top: .8rem; }
+    .aside-photo { margin-top: 1.4rem; display: flex; align-items: end; gap: .4rem; color: var(--muted); }
+    .aside-photo img { width: 94px; border: 1px solid var(--line); }
+    .aside-photo figcaption { padding: 0 .4rem; }
+    .tracker {
+      background: var(--ink); color: var(--paper);
+      padding: clamp(1.25rem, 4vw, 2.6rem);
+      margin-bottom: 1.5rem;
+    }
+    .tracker > .kicker { color: #ffa47e; margin-bottom: .8rem; }
+    .tracker-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .8rem 1.25rem; margin: 0; padding-bottom: 1.1rem;
+      border-bottom: 1px solid #62574b;
+    }
+    .tracker-stats div { display: flex; flex-direction: column-reverse; }
+    .tracker-stats dt { font: 650 .75rem/1.4 var(--mono); margin-top: .45rem; color: #e5d8c6; }
+    .tracker-stats dd {
+      margin: 0; font: 900 clamp(1.85rem, 6vw, 4rem)/1 var(--display);
+      letter-spacing: -.07em; font-variant-numeric: tabular-nums;
+    }
+    .tracker-stats dd.is-prelaunch { font-size: clamp(1.2rem, 3vw, 2.1rem); letter-spacing: -.045em; }
+    .tracker-stats dd span { font-size: .57em; letter-spacing: -.035em; }
+    .tracker h3 { margin-top: 1.2rem; font-size: clamp(1.12rem, 3vw, 1.45rem); line-height: 1.25; }
+    .tracker progress {
+      display: block; width: 100%; height: 13px; margin-top: .8rem;
+      appearance: none; border: 0; border-radius: 2px; overflow: hidden;
+      background: #514538; color: var(--orange); accent-color: var(--orange);
+    }
+    .tracker [hidden] { display: none; }
+    .tracker progress::-webkit-progress-bar { background: #514538; }
+    .tracker progress::-webkit-progress-value { background: var(--orange); }
+    .tracker progress::-moz-progress-bar { background: var(--orange); }
+    .tracker-scale { display: flex; justify-content: space-between; gap: 1rem; }
+    .tracker-scale, .tracker-note { margin-top: .45rem; font: 650 .75rem/1.5 var(--mono); color: #e5d8c6; }
+    .tracker-note { margin-top: .7rem; }
+    .ladder { padding: 0; margin: 0; list-style: none; }
+    .ladder li {
+      display: grid; grid-template-columns: 3.25em minmax(0, 1fr) auto;
+      align-items: baseline; gap: .55rem;
+      border-top: 1px solid var(--line); padding: .77rem 0;
+    }
+    .ladder strong { font: 900 1.43rem/1 var(--display); letter-spacing: -.06em; }
+    .ladder li:last-child strong { color: #a72f13; }
+    .milestone-state { color: var(--muted); font: 750 .73rem/1.4 var(--mono); }
+    .ladder li[data-state="next"] .milestone-state { color: #a72f13; }
+    .ladder li[data-state="unlocked"] .milestone-state { color: #345339; }
+    .pitch { background: var(--ink); color: var(--paper); padding: clamp(1.5rem, 5.4vw, 3.7rem); }
+    .pitch h2 { max-width: 18ch; }
+    .pitch .kicker { color: #ffa47e; margin-bottom: .7rem; }
+    .pitch p { max-width: 62ch; }
+    .pitch p + p { margin-top: .9rem; }
+    .pitch .button { box-shadow: 3px 3px 0 var(--paper); }
+    .pitch-note { font-size: .9rem; color: #e5d8c6; }
+    footer { padding: 1.5rem 0 2.5rem; font: 650 .78rem/1.5 var(--mono); }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero, .rules-and-why { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(3.7rem, 16vw, 7rem); }
+      .hero-photo img { aspect-ratio: 1.08 / 1; }
+      .masthead { font-size: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="wordmark" href="https://bytylerd.com/">bytylerd.com</a>
+    <a href="#prizes">Progress &amp; prizes ↓</a>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">A 30-day breakdance experiment</p>
+        <h1><span>30 Day</span> <span>Flare</span></h1>
+        <p class="hook">Everybody asked me to learn AI. I’m going to learn how to flare.</p>
+        <p class="goal">The goal is: land three flares in a row, in 30 days.</p>
+        <a class="button" href="https://www.instagram.com/bytylerd/">Watch on Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/day-one.webp" width="810" height="998" alt="Tyler with one hand on his living room floor, legs mid-swing during a flare attempt" fetchpriority="high">
+        <figcaption>Day 1 footage · So far, the floor is winning.</figcaption>
+      </figure>
+    </div>
+
+    <section class="section" id="prizes" aria-labelledby="prizes-title">
+      <h2 id="prizes-title">The scoreboard</h2>
+      <div class="tracker">
+        <p class="kicker">Road to 50K by Day 30</p>
+        <dl class="tracker-stats">
+          <div>
+            <dt>Challenge day</dt>
+            <dd class="is-prelaunch" id="challenge-day">Pre-launch</dd>
+          </div>
+          <div>
+            <dt id="followers-label">Instagram followers · last check-in</dt>
+            <dd id="followers-count">1,106</dd>
+          </div>
+        </dl>
+        <h3 id="next-prize">Next up · The fail tee</h3>
+        <p id="followers-remaining">3,894 followers to go</p>
+        <progress id="milestone-progress" value="1106" max="5000" aria-label="Progress toward 5,000 followers"></progress>
+        <div class="tracker-scale" aria-hidden="true"><span id="milestone-start">0</span><span id="milestone-end">5K</span></div>
+        <p class="tracker-note" id="tracker-note">Day 1 begins when the first episode goes public.</p>
+      </div>
+      <ol class="ladder" role="list" aria-label="Follower milestones">
+        <li data-target="5000" data-prize="The fail tee" data-state="next"><strong>5K</strong><span>My failed flare, sketched onto an orange tee.</span><span class="milestone-state">Next</span></li>
+        <li data-target="15000" data-prize="Make a reel together"><strong>15K</strong><span>We build your optimistic idea into a reel, together.</span><span class="milestone-state"></span></li>
+        <li data-target="30000" data-prize="A year of an AI tool"><strong>30K</strong><span>A sponsored year of an AI tool.</span><span class="milestone-state"></span></li>
+        <li data-target="40000" data-prize="Build three ideas"><strong>40K</strong><span>We turn three of your ideas into reels.</span><span class="milestone-state"></span></li>
+        <li data-target="50000" data-prize="The $5,000 giveaway"><strong>50K</strong><span>$5,000 for the best optimistic vision of the future.</span><span class="milestone-state"></span></li>
+      </ol>
+    </section>
+
+    <div class="rules-and-why section">
+      <section aria-labelledby="rules-title">
+        <h2 id="rules-title">The rules</h2>
+        <ol class="rules">
+          <li>I train every day and post every day for 30 days.</li>
+          <li>Three flares count if I land them clean, back to back.</li>
+          <li>Every number is measured on camera.</li>
+          <li>Every fail goes in. Nothing gets hidden.</li>
+        </ol>
+      </section>
+      <section class="why" aria-labelledby="why-title">
+        <h2 id="why-title">Why a flare?</h2>
+        <p>I’m 33. I’ve always wanted to breakdance. So I’m dancing like a monkey in public to spread a little optimism. My wrists would like a word.</p>
+        <p>I run the Future Vision XPRIZE. We fund creators telling hopeful stories about the future, and we already have films and games in development. I’d love to see what ideas come out of the comments here.</p>
+        <figure class="aside-photo">
+          <img src="assets/intermission.webp" width="540" height="540" loading="lazy" alt="Tyler crouching to examine a glass of water">
+          <figcaption>Between attempts.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="pitch" aria-labelledby="pitch-title">
+      <p class="kicker">The $5,000 giveaway</p>
+      <h2 id="pitch-title">Pitch a future you’d want to live in.</h2>
+      <p>If @bytylerd reaches 50,000 Instagram followers by Day 30, I’ll give $5,000 to the best optimistic vision of the future in the comments.</p>
+      <p>What does that future look like, and what would you do to help make it real? Leave your pitch in the comments on the giveaway post.</p>
+      <a class="button" href="https://www.instagram.com/bytylerd/">Find the challenge on @bytylerd <span aria-hidden="true">↗</span></a>
+      <p class="pitch-note">Check the giveaway post for entry details.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://www.instagram.com/bytylerd/">@bytylerd</a> · 30 Day Flare</footer>
+  <script src="progress.js"></script>
+  <script>
+    function currentChallengeDay({ day, startDate }) {
+      if (Number.isInteger(day) && day >= 1 && day <= 30) return day;
+      if (typeof startDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) return null;
+      const start = new Date(`${startDate}T00:00:00Z`);
+      if (!Number.isFinite(start.getTime()) || !start.toISOString().startsWith(startDate)) return null;
+      const dateParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric',
+      }).formatToParts(new Date());
+      const today = Object.fromEntries(dateParts.map(({ type, value }) => [type, Number(value)]));
+      const daysSinceStart = (Date.UTC(today.year, today.month - 1, today.day) - start.getTime()) / 86_400_000;
+      return daysSinceStart < 0 ? null : Math.min(daysSinceStart + 1, 30);
+    }
+
+    const localSnapshot = window.flareProgress || {};
+    const formatNumber = new Intl.NumberFormat('en-US').format;
+    const setText = (id, value) => { document.getElementById(id).textContent = value; };
+    const milestones = Array.from(document.querySelectorAll('[data-target]'), (row) => ({
+      row, target: Number(row.dataset.target), prize: row.dataset.prize,
+    }));
+
+    function renderScoreboard(snapshot) {
+      const day = currentChallengeDay(snapshot);
+      const hasFollowers = Number.isSafeInteger(snapshot.followers) && snapshot.followers >= 0;
+      const awaitingFinal = snapshot.complete && snapshot.source !== 'final';
+      const followers = hasFollowers ? snapshot.followers : 1093;
+      const next = milestones.find((milestone) => followers < milestone.target);
+      const stage = next || milestones.at(-1);
+      const previous = milestones[milestones.indexOf(stage) - 1]?.target || 0;
+      const progress = document.getElementById('milestone-progress');
+
+      const dayElement = document.getElementById('challenge-day');
+      dayElement.classList.toggle('is-prelaunch', day === null);
+      dayElement.textContent = day ?? 'Pre-launch';
+      if (day !== null) {
+        const total = document.createElement('span');
+        total.textContent = ' / 30';
+        dayElement.append(total);
+      }
+
+      setText('followers-count', awaitingFinal ? '—' : formatNumber(followers));
+      let countLabel = hasFollowers ? 'Instagram followers · last check-in' : 'Instagram followers at start';
+      if (awaitingFinal || snapshot.source === 'final') countLabel = 'Final Instagram follower count';
+      if (snapshot.source === 'instagram') countLabel = 'Instagram followers';
+      setText('followers-label', countLabel);
+
+      setText('milestone-start', previous ? previous / 1000 + 'K' : '0');
+      setText('milestone-end', stage.target / 1000 + 'K');
+      progress.max = stage.target - previous;
+      progress.value = Math.min(followers, stage.target) - previous;
+      progress.setAttribute('aria-label', 'Follower progress from ' + formatNumber(previous) + ' to ' + formatNumber(stage.target));
+      progress.hidden = awaitingFinal;
+      progress.nextElementSibling.hidden = awaitingFinal;
+
+      if (awaitingFinal) {
+        setText('next-prize', 'Challenge complete');
+        setText('followers-remaining', 'Final follower count pending.');
+      } else if (next) {
+        const remaining = next.target - followers;
+        setText('next-prize', (snapshot.complete ? 'Final milestone · ' : 'Next up · ') + next.prize);
+        setText('followers-remaining', formatNumber(remaining) + (remaining === 1 ? ' follower' : ' followers') +
+          (snapshot.complete ? ' short' : ' to go'));
+      } else {
+        setText('next-prize', 'All five milestones unlocked');
+        setText('followers-remaining', '50K follower goal reached');
+      }
+
+      for (const milestone of milestones) {
+        let state = 'upcoming';
+        if (!awaitingFinal && followers >= milestone.target) state = 'unlocked';
+        if (!snapshot.complete && milestone === next) state = 'next';
+        milestone.row.dataset.state = state;
+        milestone.row.querySelector('.milestone-state').textContent =
+          state === 'next' ? 'Next' : state === 'unlocked' ? 'Unlocked' : '';
+      }
+
+      const note = document.getElementById('tracker-note');
+      if (snapshot.source === 'instagram' && snapshot.checkedAt) {
+        const time = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+        }).format(new Date(snapshot.checkedAt));
+        note.textContent = 'Instagram checked ' + time + ' PT.';
+      } else if (snapshot.complete && snapshot.source === 'final') {
+        note.textContent = 'Final count at the close of Day 30.';
+      } else {
+        note.textContent = day || snapshot.complete ? '' : 'Day 1 begins when the first episode goes public.';
+      }
+      note.hidden = !note.textContent;
+    }
+
+    renderScoreboard(localSnapshot);
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      fetch('/api/breakdance-progress/', { signal: AbortSignal.timeout(6500) })
+        .then((response) => response.ok ? response.json() : null)
+        .then((snapshot) => {
+          if (snapshot) renderScoreboard({ ...localSnapshot, ...snapshot, followers: snapshot.followers ?? localSnapshot.followers });
+        })
+        .catch(() => { /* The last check-in stays visible when the live request fails. */ });
+    }
+
+    if (window.parent !== window && new URLSearchParams(location.search).get('embed') === '1') {
+      for (const link of document.querySelectorAll('a[href^="https://"]')) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      const sendHeight = () => window.parent.postMessage({
+        type: 'bytylerd-breakdance-height',
+        height: Math.ceil(document.body.getBoundingClientRect().height),
+      }, '*');
+      new ResizeObserver(sendHeight).observe(document.body);
+      window.addEventListener('load', sendHeight);
+      sendHeight();
+    }
+  </script>
+</body>
+</html>

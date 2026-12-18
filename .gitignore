@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+.vercel/
+node_modules/
+30-Day-Flare.zip
+GoDaddy Embed.txt
+/flare
