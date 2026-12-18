@@ -8,7 +8,7 @@ The challenge page and Instagram follower tracker for @bytylerd.
 
 ## Publish changes
 
-Use the existing **bytylerd-breakdance** project in the **Donahue Holdings** Vercel workspace. Once the Git connection is active, open a pull request for a preview and merge into `main` to deploy to production. [Vercel’s GitHub deployment guide](https://vercel.com/docs/git/vercel-for-github)
+Use the existing **bytylerd-breakdance** project in the **Donahue Holdings** Vercel workspace. Open a pull request to get a Vercel preview. Merge into `main` when it is ready for production. GitHub write access is required to merge. [Vercel’s GitHub deployment guide](https://vercel.com/docs/git/vercel-for-github)
 
 - Edit `breakdance/index.html` for site copy, rules and prizes.
 - Edit `breakdance/progress.js` for the fallback check-in.
